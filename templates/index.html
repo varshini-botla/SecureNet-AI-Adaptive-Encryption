@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Adaptive Encryption System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>SecureNet<span class="ai-badge">AI</span></h2>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#logs"><i class="fa-solid fa-terminal"></i> Security Logs</a>
+                <a href="#" onclick="openModal()"><i class="fa-solid fa-book"></i> Academic Info</a>
+                <a href="#" id="resetBtn"><i class="fa-solid fa-rotate-right"></i> Reset System</a>
+            </nav>
+            <div class="status-panel">
+                <h3>System Status</h3>
+                <div class="status-item">
+                    <span>Encryption Level</span>
+                    <span id="enc-level-badge" class="badge level-1">Level 1</span>
+                </div>
+                <div class="status-item">
+                    <span>Threat Detected</span>
+                    <span id="threat-badge" class="badge secure">None</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header Stats -->
+            <header class="dashboard-header">
+                <div class="card stat-card">
+                    <div class="icon-box blue"><i class="fa-solid fa-lock"></i></div>
+                    <div>
+                        <small>Current Algorithm</small>
+                        <h4 id="current-algo">AES-128</h4>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon-box green"><i class="fa-solid fa-check"></i></div>
+                    <div>
+                        <small>Certificate Status</small>
+                        <h4 id="cert-status">Valid (Self-Signed)</h4>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon-box red"><i class="fa-solid fa-bug"></i></div>
+                    <div>
+                        <small>Active Threats</small>
+                        <h4 id="active-threats">0</h4>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Attack Simulator -->
+            <section class="attack-section">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Simulation & Threat Lab</h3>
+                <div class="attack-buttons">
+                    <button class="btn-attack" onclick="simulateAttack('dos')">
+                        <i class="fa-solid fa-server"></i> Simulate DoS Attack
+                    </button>
+                    <button class="btn-attack" onclick="simulateAttack('spoof')">
+                        <i class="fa-solid fa-mask"></i> Simulate IP Spoofing
+                    </button>
+                    <button class="btn-attack" onclick="simulateAttack('replay')">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Simulate Replay Attack
+                    </button>
+                </div>
+            </section>
+
+            <!-- Communication Area -->
+            <section class="comm-section">
+                <div class="card comm-card">
+                    <div class="card-header">
+                        <h3>Secure Channel (User A <i class="fa-solid fa-arrow-right-arrow-left"></i> User B)</h3>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="msg-sensitivity">
+                                <option value="low">Low Sensitivity</option>
+                                <option value="medium">Medium Sensitivity</option>
+                                <option value="high">High Sensitivity</option>
+                            </select>
+                            <button onclick="toggleKeyRotation()" class="btn-sm" title="Manual Key Rotation"><i
+                                    class="fa-solid fa-key"></i></button>
+                        </div>
+                    </div>
+                    <div class="chat-interface">
+                        <div class="messages-area" id="messages-area">
+                            <!-- Simulated messages appear here -->
+                            <div class="system-msg">Secure Channel Established via TLS (Simulated)</div>
+                        </div>
+                        <div class="input-area">
+                            <input type="text" id="message-input" placeholder="Type a secure message...">
+                            <button onclick="sendMessage()" class="btn-send"><i class="fa-solid fa-paper-plane"></i>
+                                Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization Panel -->
+                <div class="card viz-card">
+                    <h3>Encryption Process Details</h3>
+                    <!-- CSS Lock Animation -->
+                    <div id="lock-anim" class="lock-container locked">
+                        <div class="lock-shackle"></div>
+                    </div>
+                    <div class="encryption-details" id="enc-details">
+                        <p>Waiting for transmission...</p>
+                    </div>
+                    <div class="packet-visual" id="packet-visual">
+                        <div class="packet"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs Section -->
+            <section class="logs-section" id="logs">
+                <h3>Live Security Logs</h3>
+                <div class="logs-container" id="logs-container">
+                    <!-- Logs go here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Academic Modal -->
+    <div id="academicModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Academic Report: Cryptographic Comparison</h2>
+
+            <h3>AES vs RSA</h3>
+            <table class="academic-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>AES (Symmetric)</th>
+                        <th>RSA (Asymmetric)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Speed</td>
+                        <td>Very Fast</td>
+                        <td>Slow</td>
+                    </tr>
+                    <tr>
+                        <td>Key Usage</td>
+                        <td>Same key for Encrypt/Decrypt</td>
+                        <td>Public (Enc) / Private (Dec)</td>
+                    </tr>
+                    <tr>
+                        <td>Use Case</td>
+                        <td>Bulk Data Encryption</td>
+                        <td>Key Exchange, Signatures</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>ECB vs CBC Mode</h3>
+            <p><strong>ECB (Electronic Codebook):</strong> Simplest mode. Identical plaintext blocks are encrypted into
+                identical ciphertext blocks. Insecure for large data.</p>
+            <p><strong>CBC (Cipher Block Chaining):</strong> Uses IV (Initialization Vector). Each block of plaintext is
+                XORed with the previous ciphertext block before encryption. Secure.</p>
+            <p><em>This system uses AES-CBC/OAEP for maximum security.</em></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Modal Logic
+        const modal = document.getElementById("academicModal");
+        function openModal() { modal.style.display = "block"; }
+        function closeModal() { modal.style.display = "none"; }
+        window.onclick = function (event) {
+            if (event.target == modal) { modal.style.display = "none"; }
+        }
+        function toggleKeyRotation() {
+            alert("Manual Key Rotation Triggered! New Session Keys Generated.");
+            fetch('/api/reset', { method: 'POST' }); // Simple reset/rotate for demo
+        }
+    </script>
+</body>
+
+</html>
